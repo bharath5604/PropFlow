@@ -575,13 +575,13 @@
   // ── SET THIS to your n8n Production webhook URL ──
   // Example: "https://your-domain.com/webhook/abc123-def456"
   // Get it from: n8n → your workflow → Webhook node → "Production URL" tab
-  var N8N_WEBHOOK_URL = "https://circus-hugo-stamp-liabilities.trycloudflare.com/webhook/7c71316e-2852-4fe6-b5f9-980036bff7bb";
+  var N8N_WEBHOOK_URL = "https://americans-city-warned-viewer.trycloudflare.com/webhook-test/7c71316e-2852-4fe6-b5f9-980036bff7bb";
 
   var form = document.getElementById("leadForm");
   var btn = document.getElementById("submitBtn");
   var btnLabel = btn.querySelector(".btn-label");
   var spinner = btn.querySelector(".spin");
-  var status = document.getElementById("formStatus");
+  var statusEl = document.getElementById("formStatus");
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -595,16 +595,16 @@
     };
 
     if (!payload.name || !payload.contact || !payload.message) {
-      status.textContent = "Please fill in your name, contact and what you're looking for.";
-      status.className = "f-status err";
+      statusEl.textContent = "Please fill in your name, contact and what you're looking for.";
+      statusEl.className = "f-status err";
       return;
     }
 
     btn.disabled = true;
     btnLabel.textContent = "Sending…";
     spinner.hidden = false;
-    status.textContent = "";
-    status.className = "f-status";
+    statusEl.textContent = "";
+    statusEl.className = "f-status";
 
     fetch(N8N_WEBHOOK_URL, {
       method: "POST",
@@ -614,13 +614,13 @@
       .then(function (res) {
         if (!res.ok) throw new Error("Request failed: " + res.status);
         form.reset();
-        status.textContent = "Thanks! We've received your enquiry and will be in touch shortly.";
-        status.className = "f-status ok";
+        statusEl.textContent = "Thanks! We've received your enquiry and will be in touch shortly.";
+        statusEl.className = "f-status ok";
       })
       .catch(function (err) {
         console.error(err);
-        status.textContent = "Something went wrong sending that. Please try again in a moment.";
-        status.className = "f-status err";
+        statusEl.textContent = "Something went wrong sending that. Please try again in a moment.";
+        statusEl.className = "f-status err";
       })
       .finally(function () {
         btn.disabled = false;
